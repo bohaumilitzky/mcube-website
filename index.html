@@ -15,26 +15,89 @@
 <link rel="icon" href="bilder/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="bilder/icon-180.png">
 <link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="modi.css">
 </head>
 <body>
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 <header class="kopf"><div class="innen">
   <a class="marke" href="index.html"><img src="bilder/icon.svg" alt="" width="34" height="34">mCube</a>
-  <nav aria-label="Hauptmenü"><a href="#rollen">So geht’s</a><a href="#funktionen">Funktionen</a><a href="#fragen">Fragen</a><a class="immer" href="#beta">Beta</a></nav>
+  <fieldset class="modus"><legend>Modus der Seite</legend><input type="radio" name="modus" id="m-show" value="show"><label for="m-show">Show</label><input type="radio" name="modus" id="m-session" value="session" checked><label for="m-session">Session</label><input type="radio" name="modus" id="m-studio" value="studio"><label for="m-studio">Studio</label><input type="radio" name="modus" id="m-admin" value="admin"><label for="m-admin">Admin</label></fieldset>
+  <a class="zurbeta breit" href="#songs">Songs</a><a class="zurbeta breit" href="#sheets">Sheets</a><a class="zurbeta" href="#beta">Beta</a>
 </div></header>
 
 <main id="inhalt">
-<section class="band start"><div class="innen">
-  <div class="text">
-    <h1>mCube begleitet deine Band</h1>
-    <p>Songs, Setlists und Noten an einem Ort. Und bei Probe und Gig sehen alle auf dem eigenen iPad, was gerade läuft.</p>
+<section class="band buehne"><div class="innen">
+  <div class="text"><div data-m="show"><h1>Auf der Bühne zählt der nächste Song</h1><p>Groß, dunkel und ohne Ablenkung: was läuft, was danach kommt und wie lange das Set noch dauert.</p></div><div data-m="session"><h1>Ihr probt, mCube schreibt mit</h1><p>Song starten, spielen, weiter. Mit einem Tipp hältst du fest, ob gerade Strophe, Refrain oder Solo läuft.</p></div><div data-m="studio"><h1>Nimm jeden Song auseinander</h1><p>Tonart, Aufbau, Akkorde und Text: Hier bereitest du vor, was bei der Probe sitzen soll.</p></div><div data-m="admin"><h1>Alles hat seinen Platz</h1><p>Songs, Noten, Setlists und Sicherungen. Ohne Konto und ohne eigenen Server von mCube.</p></div>
     <a class="knopf" href="#beta">Beta testen</a>
     <p class="klein">Für iPad, auf Deutsch, ohne Konto.</p>
   </div>
-  <figure>
-    <div class="geraet"><img src="bilder/session.jpg" width="1900" height="1424" alt="mCube während eines Gigs: Der Song „Alte Schule“ läuft in der Strophe, darunter die nächsten Songs des Sets und große Tasten für Intro, Strophe, Refrain, Solo und Schluss."></div>
-    <figcaption>Ein laufender Gig. Songs und Band sind erfunden.</figcaption>
-  </figure>
+  <div class="wuerfel">
+    <svg viewBox="0 0 640 640" role="img" aria-label="Der mCube: ein schwarzer Würfel mit rundem Display">
+      <defs>
+        <linearGradient id="platte" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#34373f"/><stop offset=".5" stop-color="#17181c"/><stop offset="1" stop-color="#08080a"/></linearGradient>
+        <linearGradient id="kante" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".85"/><stop offset=".45" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
+        <radialGradient id="glas"><stop stop-color="#15171a"/><stop offset=".7" stop-color="#050506"/><stop offset="1" stop-color="#000"/></radialGradient>
+        <radialGradient id="schein"><stop class="licht" stop-opacity=".5"/><stop offset="1" class="licht" stop-opacity="0"/></radialGradient>
+      </defs>
+      <circle cx="320" cy="330" r="318" fill="url(#schein)"/>
+      <rect x="50" y="58" width="540" height="540" rx="56" fill="#000" opacity=".45"/>
+      <rect x="50" y="46" width="540" height="540" rx="56" fill="url(#platte)" stroke="#6b7078" stroke-width="3"/>
+      <rect x="61" y="57" width="518" height="518" rx="46" fill="none" stroke="url(#kante)" stroke-width="2"/>
+      <circle cx="320" cy="316" r="236" fill="#000"/>
+      <circle cx="320" cy="316" r="224" fill="url(#glas)" stroke="#2b2d32" stroke-width="8"/>
+      <g id="ring" transform="translate(320 316)"></g>
+    </svg>
+    <div class="display" aria-live="off">
+      <p class="oben" id="d-oben">Strophe</p><p class="gross" id="d-gross">118</p><p class="unten" id="d-unten">BPM · Alte Schule · Takt 1</p>
+    </div>
+  </div>
+  <div class="tun"><button type="button" id="tat">Nächster Teil</button><p id="hinweis">Zum Ausprobieren, alle Inhalte sind Beispiele.</p></div>
+</div></section>
+
+<section class="band" data-m="show"><div class="innen">
+  <div class="kopfzeile"><h2>Der ganze Abend in einer Zeile</h2><p>Sets, Pause und Zugabe bekommen geplante Zeiten. Während des Abends siehst du, wann ihr ungefähr fertig seid.</p></div>
+  <ol class="abend" aria-label="Beispielhafter Ablauf eines Abends"><li style="--n:45"><b>Set 1</b><span>20:00</span><i>9 Songs, 45 min</i></li><li class="pause" style="--n:20"><b>Pause</b><span>20:45</span><i>20 min</i></li><li style="--n:50"><b>Set 2</b><span>21:05</span><i>10 Songs, 50 min</i></li><li class="zug" style="--n:15"><b>Zugabe</b><span>21:55</span><i>15 min</i></li></ol>
+  <div class="check"><div><h2>Gig-Check vor der Abfahrt</h2><p>mCube schaut nach, ob für den nächsten Auftritt alles da ist.</p></div>
+    <ul><li><span>Setlist zugeordnet</span><b>ok</b></li><li class="offen"><span>Sheets vollständig</span><b>2 fehlen</b></li><li><span>Stand gesichert</span><b>heute</b></li></ul></div>
+</div></section>
+
+<section class="band" data-m="session"><div class="innen">
+  <div class="kopfzeile"><h2>Eine Probe, eine Seite</h2><p>Oben der laufende Song, darunter die nächsten, daneben die Tasten für alles, was gerade passiert.</p></div>
+  <figure><div class="geraet"><img decoding="async" src="bilder/session.jpg" width="1900" height="1424" alt="mCube während einer Session: Der Song „Alte Schule“ läuft in der Strophe, darunter die nächsten Songs des Sets und große Tasten für Intro, Strophe, Refrain, Solo und Schluss."></div><figcaption>Songs und Band sind erfunden.</figcaption></figure>
+  <div class="drei"><div><h3>Metronom</h3><p>Das Tempo kommt vom Song. Fehlt es, klopfst du es ein.</p></div><div><h3>Jam</h3><p>Eine Idee ohne Namen? Als Jam-Song starten und später benennen.</p></div><div><h3>Protokoll</h3><p>Danach siehst du, was ihr gespielt habt, wie oft und wie lange.</p></div></div>
+</div></section>
+
+<section class="band" data-m="studio"><div class="innen">
+  <div class="kopfzeile"><h2>Der Aufbau, Takt für Takt</h2><p>Teile einen Song in seine Abschnitte und hör in euren Aufnahmen gezielt diese Stellen an, auch langsamer zum Üben.</p></div>
+  <ol class="form" aria-label="Beispielhafter Aufbau eines Songs"><li class="t-i" style="--n:4"><b>Intro</b><span>4 Takte</span></li><li class="t-s" style="--n:16"><b>Strophe</b><span>16 Takte</span></li><li class="t-r" style="--n:8"><b>Refrain</b><span>8 Takte</span></li><li class="t-s" style="--n:16"><b>Strophe</b><span>16 Takte</span></li><li class="t-r" style="--n:8"><b>Refrain</b><span>8 Takte</span></li><li class="t-o" style="--n:12"><b>Solo</b><span>12 Takte</span></li><li class="t-r" style="--n:8"><b>Refrain</b><span>8 Takte</span></li><li class="t-i" style="--n:4"><b>Schluss</b><span>4 Takte</span></li></ol>
+  <div class="paar"><div class="text"><h2>Die Tonart im Blick</h2><p>Der Quintenzirkel zeigt die verwandten Akkorde. Kadenz, Tonleiter und Grundton kannst du dir anhören.</p><p>Probier es oben am Würfel aus: Tipp auf eine Tonart.</p></div>
+    <div class="ausschnitt"><img decoding="async" src="bilder/harmonie.jpg" loading="lazy" width="1200" height="1174" alt="Quintenzirkel in mCube, A-Dur ist hervorgehoben, die Nachbarn D, E und Fis-Moll sind markiert."></div></div>
+  <div class="drei"><div><h3>Akkorde und Lyrics</h3><p>An den Abschnitten des Songs, damit jede Zeile an der richtigen Stelle steht.</p></div><div><h3>Drum-Patterns</h3><p>Eine Bibliothek für Rhythmen, die du deinen Songs zuordnest.</p></div></div>
+</div></section>
+
+<section class="band" data-m="admin"><div class="innen">
+  <div class="check ohne"><div><h2>Stände, zu denen du zurück kannst</h2><p>Jede Übergabe an ein anderes Gerät wird gesichert. Stände mit Namen bleiben immer erhalten.</p></div>
+    <ul><li><span>Vor dem Gig</span><b>bleibt immer</b></li><li><span>Übergabe</span><b>heute, 18:40</b></li><li><span>Übergabe</span><b>gestern, 22:15</b></li></ul></div>
+  <div class="drei"><div><h3>Import-Ordner</h3><p>Leg Aufnahmen in einen Ordner. mCube zeigt an, wie viele warten, und übernimmt sie auf Knopfdruck.</p></div><div><h3>Weitergeben</h3><p>Schick Songs samt Noten per AirDrop an deine Mitmusikanten.</p></div><div><h3>Papierkorb</h3><p>Gelöschte Songs kannst du zurückholen, bis du ihn leerst.</p></div></div>
+</div></section>
+
+<section class="band tief" id="songs"><div class="innen">
+  <div class="kopfzeile"><h2>Songs, so sortiert, wie du sie gerade brauchst</h2><div class="je"><p data-m="show">Was sitzt? Die Dauerbrenner stehen vorne, die Raritäten hinten.</p><p data-m="session">Vom langsamen Einstieg zum schnellen Finale: Sortier nach Tempo.</p><p data-m="studio">Nach Tonart im Quintenzirkel sortiert siehst du, was gut aufeinander folgt.</p><p data-m="admin">Ein Regal für alle Projekte, mit Suche, Tags und elf Sortierungen.</p></div></div>
+  <div class="sortier" id="sortier" role="group" aria-label="Songs sortieren" hidden></div>
+  <ol class="regal" id="regal"><li data-t="Alte Schule" data-k="A" data-b="118" data-l="2:54" data-o="31"><div class="kachel"><span class="reif" style="--w:0.58"></span><b>118</b><i>BPM</i></div><h3>Alte Schule</h3><p>A · 2:54</p></li><li data-t="Hinterm Deich" data-k="G" data-b="104" data-l="3:56" data-o="5"><div class="kachel"><span class="reif" style="--w:0.44"></span><b>104</b><i>BPM</i></div><h3>Hinterm Deich</h3><p>G · 3:56</p></li><li data-t="Kein Schlaf" data-k="Hm" data-b="148" data-l="3:07" data-o="17"><div class="kachel"><span class="reif" style="--w:0.88"></span><b>148</b><i>BPM</i></div><h3>Kein Schlaf</h3><p>Hm · 3:07</p></li><li data-t="Letzte Straßenbahn" data-k="Am" data-b="96" data-l="3:41" data-o="14"><div class="kachel"><span class="reif" style="--w:0.36"></span><b>96</b><i>BPM</i></div><h3>Letzte Straßenbahn</h3><p>Am · 3:41</p></li><li data-t="Neonherz" data-k="F♯m" data-b="126" data-l="3:29" data-o="26"><div class="kachel"><span class="reif" style="--w:0.66"></span><b>126</b><i>BPM</i></div><h3>Neonherz</h3><p>F♯m · 3:29</p></li><li data-t="Rotes Licht" data-k="Em" data-b="132" data-l="3:18" data-o="22"><div class="kachel"><span class="reif" style="--w:0.72"></span><b>132</b><i>BPM</i></div><h3>Rotes Licht</h3><p>Em · 3:18</p></li><li data-t="Warten auf Regen" data-k="D" data-b="84" data-l="4:14" data-o="9"><div class="kachel"><span class="reif" style="--w:0.24"></span><b>84</b><i>BPM</i></div><h3>Warten auf Regen</h3><p>D · 4:14</p></li><li data-t="Zugabe" data-k="E" data-b="140" data-l="4:03" data-o="11"><div class="kachel"><span class="reif" style="--w:0.80"></span><b>140</b><i>BPM</i></div><h3>Zugabe</h3><p>E · 4:03</p></li></ol>
+  <div class="paar zwilling"><div class="text"><h2>Zwei Einträge, ein Song</h2><p>In der Hektik schnell angelegt, später die Aufnahme importiert, und schon steht der Song doppelt da. Zieh einen Würfel auf den anderen: Aufnahmen, Noten und Verlauf wandern mit.</p><p>War es doch ein anderer Song, trennst du die beiden wieder.</p></div>
+    <div class="merge"><input type="checkbox" id="eins"><div class="paarung" aria-hidden="true"><div class="kachel links"><b>Rotes Licht</b><i>4 Aufnahmen</i></div><div class="kachel rechts"><b>rotes licht</b><i>2 Sheets</i></div><div class="kachel ganz"><b>Rotes Licht</b><i>4 Aufnahmen, 2 Sheets</i></div></div><label for="eins"><span class="zu">Verschmelzen</span><span class="auf">Trennen</span></label></div></div>
+  <dl class="reihen"><div><dt>Aufnahmen</dt><dd>Eigene Dateien importieren oder aus dem Mitschnitt einer Probe herausschneiden.</dd></div><div><dt>Streaming</dt><dd>Ein Link zu Apple Music, Tidal, Spotify oder YouTube, das Cover kommt auf Wunsch mit.</dd></div><div><dt>Verlauf</dt><dd>Wann zuletzt gespielt, wie oft und in welchem Tempo.</dd></div></dl>
+</div></section>
+
+<section class="band" id="sheets"><div class="innen">
+  <div class="kopfzeile"><h2>Vom Blatt in die Setlist</h2><div class="je"><p data-m="show">Jemand reicht dir die Setlist auf Papier. Abfotografieren, prüfen, spielen.</p><p data-m="session">Die Setlist vom letzten Mal liegt noch im Proberaum? Fotografier sie ab.</p><p data-m="studio">mCube liest Titel, Tonarten und Sets und sucht die passenden Songs aus deinem Regal.</p><p data-m="admin">Alte Setlists als PDF oder Foto? mCube liest sie ein und ordnet die Songs zu.</p></div></div>
+  <div class="tun lesetun" hidden id="lesetun"><button type="button" id="lies">Blatt einlesen</button><p>Du prüfst jede Zeile, bevor mCube etwas übernimmt.</p></div>
+  <div class="lesen fertig" id="lesen">
+    <div class="papier"><p>Setlist Samstag</p><ol><li class="satz" style="--i:0"><span>SET 1</span></li><li style="--i:1"><span>Alte Schule</span><em>A</em></li><li style="--i:2"><span>Rotes Licht</span><em>Em</em></li><li style="--i:3"><span>Warten auf Regen</span><em>D</em></li><li class="satz" style="--i:4"><span>SET 2</span></li><li style="--i:5"><span>Neonherz</span><em>F♯m</em></li><li style="--i:6"><span>Kein Schlaf</span><em>Hm</em></li><li class=unbekannt style="--i:7"><span>Fluss</span><em>C</em></li></ol></div>
+    <div class="ergebnis"><h3>Setlist Samstag</h3><p>2 Sets, 6 Songs, 1 neu anzulegen</p><ol><li class="satz" style="--i:0">Set 1</li><li style="--i:1"><span>Alte Schule</span><b>A</b></li><li style="--i:2"><span>Rotes Licht</span><b>Em</b></li><li style="--i:3"><span>Warten auf Regen</span><b>D</b></li><li class="satz" style="--i:4">Set 2</li><li style="--i:5"><span>Neonherz</span><b>F♯m</b></li><li style="--i:6"><span>Kein Schlaf</span><b>Hm</b></li><li style="--i:7"><span>Fluss</span><b>neu anlegen</b></li></ol></div>
+  </div>
+  <dl class="reihen"><div><dt>Einlesen</dt><dd>PDF, Fotos, Scans mit der Kamera, Text, ChordPro oder Text aus Word.</dd></div><div><dt>Notieren</dt><dd>Schreib mit dem Apple Pencil aufs Blatt. Der Finger blättert und zoomt weiter.</dd></div><div><dt>Zuordnen</dt><dd>Ein Blatt kann zu mehreren Songs, Setlists und Terminen gehören.</dd></div><div><dt>Drum-Noten</dt><dd>mCube macht daraus Patterns, die du anhören und korrigieren kannst. Andere Instrumente erkennt es noch nicht.</dd></div><div><dt>Mit KI</dt><dd>Auf Wunsch liest Claude von Anthropic mit, über deinen eigenen Schlüssel. Ohne geht es auch.</dd></div></dl>
 </div></section>
 
 <section class="band hell" id="rollen"><div class="innen">
@@ -44,31 +107,6 @@
       <ol><li>Songs anlegen und zu Sets ordnen.</li><li>Session starten, Song für Song durchgehen.</li><li>Mit einem Tipp festhalten, ob gerade Strophe, Refrain oder Solo läuft.</li></ol></div>
     <div><h3>Ich spiele mit</h3><p class="leise">Jemand anderes führt, du liest auf deinem Gerät mit.</p>
       <ol><li>Name und Instrument eintragen.</li><li>Im selben WLAN verbinden, mit einem Code vom leitenden Gerät.</li><li>Sehen, welcher Song läuft und welcher als Nächstes kommt.</li></ol></div>
-  </div>
-</div></section>
-
-<section class="band" id="funktionen"><div class="innen">
-  <div class="paar">
-    <div class="text"><h2>Alle Songs griffbereit</h2><p class="leise">Jeder Song hat seinen Platz, mit allem, was ihr zum Spielen braucht.</p>
-      <ul><li>Tonart, Tempo und Dauer</li><li>Noten, Texte und Akkorde als PDF oder Foto, mit eigenen Notizen</li><li>Eigene Aufnahmen</li><li>Links zu Apple Music, Spotify, Tidal und YouTube</li></ul></div>
-    <div class="ausschnitt"><img src="bilder/songs.jpg" loading="lazy" width="1500" height="829" alt="Songliste in mCube mit zehn Kacheln, Suche und den Bereichen songs, streams, recordings und sheets."></div>
-  </div>
-  <div class="paar um">
-    <div class="text"><h2>Die Tonart im Blick</h2><p class="leise">Der Quintenzirkel zeigt zur Tonart des Songs die verwandten Akkorde, direkt aus der laufenden Session.</p>
-      <ul><li>Als Quintenzirkel oder Klaviatur</li><li>Kadenz, Tonleiter und Grundton zum Anhören</li></ul></div>
-    <div class="ausschnitt"><img src="bilder/harmonie.jpg" loading="lazy" width="1200" height="1174" alt="Quintenzirkel in mCube, A-Dur ist hervorgehoben, die Nachbarn D, E und Fis-Moll sind markiert."></div>
-  </div>
-</div></section>
-
-<section class="band tief"><div class="innen">
-  <h2>Vom ersten Durchlauf bis zur Zugabe</h2>
-  <div class="daten">
-    <div><h3>Zeit im Griff</h3><p class="leise">mCube zeigt, wie lange das Set noch dauert und wann ihr ungefähr fertig seid.</p></div>
-    <div><h3>Metronom</h3><p class="leise">Das Tempo kommt vom Song. Fehlt es, klopfst du es ein.</p></div>
-    <div><h3>Songs zerlegen</h3><p class="leise">Teile einen Song in Intro, Strophe und Refrain und hör in euren Aufnahmen gezielt diese Stellen an.</p></div>
-    <div><h3>Protokoll</h3><p class="leise">Nach der Probe siehst du, was ihr gespielt habt, wie oft und wie lange.</p></div>
-    <div><h3>Weitergeben</h3><p class="leise">Schick Songs samt Noten per AirDrop an deine Mitmusikanten.</p></div>
-    <div><h3>Bei dir</h3><p class="leise">Kein eigener Server, keine Werbung, kein Tracking. Deine Songs und Aufnahmen liegen auf deinem Gerät und in Ordnern, die du selbst wählst.</p></div>
   </div>
 </div></section>
 
@@ -90,5 +128,6 @@
 </main>
 
 <footer class="fuss"><div class="innen"><span>mCube</span><a href="datenschutz.html">Datenschutz</a><a href="impressum.html">Impressum</a></div></footer>
+<script src="modi.js"></script>
 </body>
 </html>
